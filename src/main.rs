@@ -1,10 +1,15 @@
+use rand::{ rng, seq::SliceRandom };
+
 #[derive(Debug)]
 struct Deck {
     cards: Vec<String>,
 }
 
+// inherent implemention
+// In inherent implementation the struct and implementation defination are same.
+// self for the struct. In inherent implementation we have return type self which is same as deck.
 impl Deck {
-    fn new() -> Deck {
+    fn new() -> Self {
         let suits = ["Hearts", "Spades", "Diamonds"];
         let values = ["Ace", "Two", "Three"];
 
@@ -16,13 +21,26 @@ impl Deck {
                 cards.push(card);
             }
         }
+        // implicit return
+        Deck { cards }
+    }
 
-        let deck = Deck { cards: cards };
-        return deck;
+    fn shuffle(&mut self) {
+        let mut rng = rng();
+        self.cards.shuffle(&mut rng);
+    }
+
+    fn deal(&mut self, num: usize) -> Vec<String> {
+        self.cards.split_off(self.cards.len() - num)
     }
 }
 
 fn main() {
-    let deck = Deck::new();
+    let mut deck = Deck::new();
+    deck.shuffle();
+
+    let cards = deck.deal(3);
+
     println!("Here is your deck {:#?}", deck.cards);
+    println!("Here is your deck {:#?}", cards);
 }
